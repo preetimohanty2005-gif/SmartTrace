@@ -1,0 +1,405 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Select Analysis Method | SmartTrace</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e3a8a;
+            letter-spacing: 0.5px;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .back:hover {
+            background: #dbeafe;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #172554, #1d4ed8);
+            color: white;
+            padding: 38px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 22px rgba(30, 64, 175, 0.15);
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: 30px;
+            font-weight: 750;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            line-height: 1.7;
+            margin: 0;
+            max-width: 700px;
+            font-size: 15px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .project-label {
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 750;
+            letter-spacing: 0.8px;
+            margin-bottom: 7px;
+        }
+
+        .project-name {
+            color: #172554;
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .section-title {
+            color: #172554;
+            font-size: 21px;
+            font-weight: 750;
+            margin: 0 0 8px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0 0 23px;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .method-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 27px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.045);
+            display: flex;
+            flex-direction: column;
+            transition: 0.25s;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            border-color: #93c5fd;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.09);
+        }
+
+        .icon-box {
+            width: 53px;
+            height: 53px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .user-icon {
+            background: #eff6ff;
+        }
+
+        .logic-icon {
+            background: #f0fdf4;
+        }
+
+        .method-card h2 {
+            color: #172554;
+            font-size: 20px;
+            margin: 0 0 11px;
+        }
+
+        .method-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px;
+            flex-grow: 1;
+        }
+
+        .features li {
+            color: #475569;
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #2563eb;
+            font-weight: 800;
+            margin-right: 9px;
+        }
+
+        .logic-card .features li::before {
+            color: #16a34a;
+        }
+
+        .user-button,
+        .logic-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 14px;
+            font-weight: 750;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .user-button {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        }
+
+        .user-button:hover {
+            background: #1e40af;
+        }
+
+        .logic-button {
+            background: linear-gradient(135deg, #15803d, #16a34a);
+        }
+
+        .logic-button:hover {
+            background: #166534;
+        }
+
+        .note {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 16px 19px;
+            margin-top: 27px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 30px 0 10px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .method-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <div class="brand">SMARTTRACE</div>
+
+        <a href="{% url 'upload_documents' %}" class="back">
+            &#8592; Back to Projects
+        </a>
+    </div>
+
+    <div class="hero">
+        <span class="hero-label">ANALYSIS CONFIGURATION</span>
+
+        <h1>Select Analysis Method</h1>
+
+        <p>
+            Choose how SmartTrace should evaluate the relationship
+            between your software requirements and test cases.
+            Select the analysis method that suits your review process.
+        </p>
+    </div>
+
+    <div class="project-card">
+        <div class="project-label">Selected Project</div>
+        <h2 class="project-name">{{ project.project_name }}</h2>
+    </div>
+
+    <h2 class="section-title">Available Analysis Methods</h2>
+
+    <p class="section-description">
+        SmartTrace provides two ways to perform requirements
+        traceability and verification analysis.
+    </p>
+
+    <div class="method-grid">
+
+        <!-- User-Based Analysis -->
+
+        <div class="method-card">
+
+            <div class="icon-box user-icon">
+                &#128100;
+            </div>
+
+            <h2>User-Based Analysis</h2>
+
+            <p>
+                Review test-case mappings manually with the help of
+                AI-generated suggestions. You remain in control of
+                the final decision.
+            </p>
+
+            <ul class="features">
+                <li>Review individual test cases</li>
+                <li>View AI-suggested requirement mappings</li>
+                <li>Review AI-proposed new requirements</li>
+                <li>Accept or reject each test-case mapping</li>
+                <li>Generate a report using your decisions</li>
+            </ul>
+
+            <form method="GET" action="{% url 'user_based_analysis' project.id %}">
+                <button type="submit" class="user-button">
+                    Choose User-Based Analysis &#8594;
+                </button>
+            </form>
+
+        </div>
+
+        <!-- Logic-Based Analysis -->
+
+        <div class="method-card logic-card">
+
+            <div class="icon-box logic-icon">
+                &#9881;
+            </div>
+
+            <h2>Logic-Based Analysis</h2>
+
+            <p>
+                Automatically evaluate requirement mappings using
+                the system's similarity calculation and predefined
+                acceptance threshold.
+            </p>
+
+            <ul class="features">
+                <li>Automatic requirement and test-case comparison</li>
+                <li>Calculate semantic similarity scores</li>
+                <li>Apply the configured acceptance threshold</li>
+                <li>Identify missing requirement coverage</li>
+                <li>Generate an analysis report automatically</li>
+            </ul>
+
+            <form method="GET" action="{% url 'logic_based_analysis' project.id %}">
+                <button type="submit" class="logic-button">
+                    Choose Logic-Based Analysis &#8594;
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="note">
+        <strong>Note:</strong>
+        User-Based Analysis allows manual review of AI suggestions.
+        Logic-Based Analysis performs automatic evaluation using
+        the configured similarity threshold.
+    </div>
+
+    <div class="footer">
+        SmartTrace | Intelligent Requirements Traceability and Verification Gap Analysis
+    </div>
+
+</div>
+
+</body>
+</html>
